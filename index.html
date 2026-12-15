@@ -97,5 +97,35 @@ function gtag_report_conversion(url) {
     <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+
+    <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anytime Legal Services</title>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Hidden Netlify Form for Vite Build Detection -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <select name="service">
+        <option value="Landlord & Tenant Disputes">Landlord & Tenant Disputes</option>
+        <option value="Small Claims Court">Small Claims Court</option>
+        <option value="Traffic Ticket Defence">Traffic Ticket Defence</option>
+        <option value="Public Notary Services">Public Notary Services</option>
+        <option value="Other">Other</option>
+      </select>
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
   </body>
 </html>

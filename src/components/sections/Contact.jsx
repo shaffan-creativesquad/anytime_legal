@@ -14,6 +14,12 @@ import {
 } from 'lucide-react'
 import './Contact.css'
 
+const encode = (data) => {
+  return Object.keys(data)
+    .map((key) => encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
+    .join('&')
+}
+
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -21,6 +27,7 @@ const Contact = () => {
     phone: '',
     service: '',
     message: '',
+    'bot-field': '',
   })
 
   const [errors, setErrors] = useState({})
@@ -29,7 +36,6 @@ const Contact = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const dropdownRef = useRef(null)
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -65,9 +71,10 @@ const Contact = () => {
       newErrors.email = 'Please enter a valid email'
     }
 
+    const digitsOnly = formData.phone.replace(/\D/g, '')
     if (!formData.phone.trim()) {
       newErrors.phone = 'Phone number is required'
-    } else if (!/^[\d\s\-\+\(\)]{10,}$/.test(formData.phone.replace(/\s/g, ''))) {
+    } else if (digitsOnly.length < 10) {
       newErrors.phone = 'Please enter a valid phone number'
     }
 
@@ -87,17 +94,17 @@ const Contact = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target
-    setFormData(prev => ({ ...prev, [name]: value }))
+    setFormData((prev) => ({ ...prev, [name]: value }))
     if (errors[name]) {
-      setErrors(prev => ({ ...prev, [name]: '' }))
+      setErrors((prev) => ({ ...prev, [name]: '' }))
     }
   }
 
   const handleServiceSelect = (service) => {
-    setFormData(prev => ({ ...prev, service }))
+    setFormData((prev) => ({ ...prev, service }))
     setIsDropdownOpen(false)
     if (errors.service) {
-      setErrors(prev => ({ ...prev, service: '' }))
+      setErrors((prev) => ({ ...prev, service: '' }))
     }
   }
 
@@ -109,24 +116,24 @@ const Contact = () => {
     setIsSubmitting(true)
 
     try {
-      const response = await fetch('https://formspree.io/f/mqedlwrn', {
+      const response = await fetch('/', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encode({
+          'form-name': 'contact',
+          ...formData,
+        }),
       })
 
       if (response.ok) {
         setSubmitStatus('success')
 
-        // Fire Google Ads Submit Lead Form conversion
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'conversion', {
             'send_to': 'AW-16685331260/GS4dCJnLkKcdELzml5Q-',
             'value': 1.0,
             'currency': 'CAD'
-          });
+          })
         }
 
         setFormData({
@@ -135,6 +142,7 @@ const Contact = () => {
           phone: '',
           service: '',
           message: '',
+          'bot-field': '',
         })
       } else {
         setSubmitStatus('error')
@@ -179,6 +187,21 @@ const Contact = () => {
 
   return (
     <section id="contact" className="contact-section section bg-alt">
+      <form name="contact" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+        <input type="text" name="name" />
+        <input type="email" name="email" />
+        <input type="tel" name="phone" />
+        <select name="service" defaultValue="">
+          <option value="Landlord & Tenant Disputes">Landlord & Tenant Disputes</option>
+          <option value="Small Claims Court">Small Claims Court</option>
+          <option value="Traffic Ticket Defence">Traffic Ticket Defence</option>
+          <option value="Public Notary Services">Public Notary Services</option>
+          <option value="Other">Other</option>
+        </select>
+        <textarea name="message"></textarea>
+        <input name="bot-field" />
+      </form>
+
       <div className="container">
         <motion.div
           className="section-header"
@@ -195,7 +218,6 @@ const Contact = () => {
         </motion.div>
 
         <div className="contact-grid">
-          {/* Contact Form */}
           <motion.div
             className="contact-form-wrapper"
             initial={{ opacity: 0, x: -30 }}
@@ -239,7 +261,25 @@ const Contact = () => {
               </motion.div>
             )}
 
-            <form onSubmit={handleSubmit} className="contact-form" noValidate>
+            <form
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              data-netlify-honeypot="bot-field"
+              onSubmit={handleSubmit}
+              className="contact-form"
+              noValidate
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <input type="hidden" name="service" value={formData.service} />
+              <div hidden>
+                <input
+                  name="bot-field"
+                  value={formData['bot-field']}
+                  onChange={handleChange}
+                />
+              </div>
+
               <div className="form-row">
                 <div className="form-group">
                   <label htmlFor="name" className="form-label">
@@ -392,7 +432,6 @@ const Contact = () => {
             </form>
           </motion.div>
 
-          {/* Contact Info */}
           <motion.div
             className="contact-info-wrapper"
             initial={{ opacity: 0, x: 30 }}
