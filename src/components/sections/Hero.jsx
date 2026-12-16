@@ -49,8 +49,8 @@ const Hero = () => {
             {/* <button onClick={() => scrollToSection('services')} className="btn hero-btn-secondary">
               Our Services
             </button> */}
-            <button onClick={() => window.open('tel:+19054510300')} className="btn hero-btn-secondary">
-             (905) 451-0300
+            <button onClick={() => window.open('tel:+12268889800')} className="btn hero-btn-secondary">
+             (226) 888-9800
             </button>
           </div>
           <div className="hero-trust">

@@ -161,8 +161,8 @@ const Contact = () => {
       title: 'Phone',
       render: (
         <p>
-          <a href="tel:+19054510300">(905) 451-0300</a>
-          {' / '}
+          {/* <a href="tel:+19054510300">(905) 451-0300</a>
+          {' / '} */}
           <a href="tel:+12268889800">(226) 888-9800</a>
         </p>
       ),
@@ -469,9 +469,10 @@ const Contact = () => {
                 Schedule a no-obligation consultation to discuss your legal needs
                 with our licensed paralegal team serving all of Ontario.
               </p>
-              <a href="tel:+19054510300" className="btn btn-primary">
+              <a href="tel:+12268889800" className="btn btn-primary">
                 <Phone size={18} />
-                Call (905) 451-0300
+                {/* Call (905) 451-0300 */}
+                Call (226) 888-9800
               </a>
             </div>
           </motion.div>
