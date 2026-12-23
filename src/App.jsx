@@ -24,6 +24,9 @@ import SixthPost from './components/pages/posts/SixthPost'
 import SeventhPost from './components/pages/posts/SeventhPost'
 import TenthPost from './components/pages/posts/TenthPost'
 import EleventhPost from './components/pages/posts/EleventhPost'
+import TwelfthPost from './components/pages/posts/TwelfthPost'
+import ThirteenthPost from './components/pages/posts/ThirteenthPost'
+import FourteenthPost from './components/pages/posts/FourteenthPost'
 
 const BASE_URL = 'https://anytimelegalservices.ca'
 
@@ -68,6 +71,9 @@ function App() {
           <Route path="/what-can-a-paralegal-handle-for-you-in-toronto-and-brampton" element={<SeventhPost />} />
           <Route path="/do-you-need-a-notary-a-paralegal-or-both" element={<TenthPost />} />
           <Route path="/what-should-you-expect-from-a-free-paralegal-consultation" element={<EleventhPost />} />
+          <Route path="/what-can-a-licensed-paralegal-help-you-with-in-ontario" element={<TwelfthPost />} />
+<Route path="/how-do-you-choose-the-right-paralegal-in-ontario" element={<ThirteenthPost />} />
+<Route path="/what-should-you-bring-to-your-first-paralegal-appointment" element={<FourteenthPost />} />
 
           <Route path="/landlord-tenant-disputes" element={<LandlordTenantDisputes />} />
           <Route path="/small-claims-court" element={<SmallClaimsCourt />} />
