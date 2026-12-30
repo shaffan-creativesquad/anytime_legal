@@ -1,5 +1,5 @@
 import React from 'react'
-import { Helmet } from 'react-helmet'
+import { Helmet } from 'react-helmet-async'
 import HeroTrafficTicket from "../sections/HeroTrafficTicket";
 import ImgByText from "../sections/ImgByText";
 import Contact from '../sections/Contact'
@@ -10,8 +10,8 @@ function TrafficTicketDefence() {
   return (
     <div>
       <Helmet>
-        <title>Traffic Ticket Defence Ontario | Speeding & Careless Driving</title>
-        <meta name="description" content="Fight speeding, careless driving and HTA tickets in Ontario with experienced defence. Protect your driving record and reduce penalties. Call for help today." />
+        <title>Traffic Ticket Paralegal Ontario | Speeding, Careless Driving & HTA Defence</title>
+        <meta name="description" content="Don't plead guilty by paying. We fight speeding, careless driving and HTA charges in Ontario — protecting your licence, demerit points and CVOR record." />
       </Helmet>
       <HeroTrafficTicket />
 

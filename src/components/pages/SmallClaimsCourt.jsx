@@ -1,5 +1,5 @@
 import React from 'react'
-import { Helmet } from 'react-helmet'
+import { Helmet } from 'react-helmet-async'
 import HeroSmallClaims from "../sections/HeroSmallClaims";
 import ImgByText from "../sections/ImgByText";
 import Contact from '../sections/Contact'
@@ -10,8 +10,8 @@ function SmallClaimsCourt() {
   return (
     <div>
       <Helmet>
-        <title>Small Claims Court Ontario | Debt & Contract Disputes</title>
-        <meta name="description" content="Representation in Ontario Small Claims Court for civil claims up to $50,000: debt collection, contract disputes and property damage claims. Get help today." />
+        <title>Small Claims Paralegal Ontario | Debt Recovery & Court Representation</title>
+        <meta name="description" content="Owed money or served with a claim? Ontario Small Claims Court paralegal for cases up to $50,000 — Plaintiff's Claim, defence, and garnishment enforcement." />
       </Helmet>
       <HeroSmallClaims />
 

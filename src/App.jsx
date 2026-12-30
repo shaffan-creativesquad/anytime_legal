@@ -1,5 +1,5 @@
 ﻿import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { Helmet } from 'react-helmet'
+import { Helmet } from 'react-helmet-async'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Hero from './components/sections/Hero'
@@ -41,6 +41,10 @@ const CanonicalTag = () => {
 
 const HomePage = () => (
   <main>
+    <Helmet>
+      <title>Anytime Legal Services | Licensed Paralegal Firm in Ontario</title>
+      <meta name="description" content="Licensed paralegal services across Ontario — landlord & tenant, small claims, traffic tickets and notary. Book a free consultation today." />
+    </Helmet>
     <Hero />
     <Features />
     <Services />

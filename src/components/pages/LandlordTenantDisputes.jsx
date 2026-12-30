@@ -1,5 +1,5 @@
 import React from 'react'
-import { Helmet } from 'react-helmet'
+import { Helmet } from 'react-helmet-async'
 import HeroLandlordTenant from "../sections/HeroLandlordTenant";
 import ImgByText from "../sections/ImgByText";
 import Contact from '../sections/Contact'
@@ -10,8 +10,8 @@ function LandlordTenantDisputes() {
   return (
     <div>
       <Helmet>
-        <title>LTB Hearings & Eviction Help | Landlord Tenant Ontario</title>
-        <meta name="description" content="Ontario landlord and tenant representation for evictions, lease violations, maintenance issues and Landlord and Tenant Board hearings. Book a consult." />
+        <title>LTB Paralegal Ontario | Evictions, Notices & Tenant Rights</title>
+        <meta name="description" content="Facing eviction or a difficult tenant? Our LTB paralegal handles N4, N5, N12 notices, L1/L2 applications and T2/T6 tenant disputes across Ontario." />
       </Helmet>
       <HeroLandlordTenant />
 

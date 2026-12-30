@@ -1,5 +1,5 @@
 import React from 'react'
-import { Helmet } from 'react-helmet'
+import { Helmet } from 'react-helmet-async'
 import HeroPublicNotary from "../sections/HeroPublicNotary";
 import ImgByText from "../sections/ImgByText";
 import Contact from '../sections/Contact'
@@ -10,8 +10,8 @@ function PublicNotaryServices() {
   return (
     <div>
       <Helmet>
-        <title>Public Notary Ontario | Affidavits, Declarations & Copies</title>
-        <meta name="description" content="Certified public notary services in Ontario: document authentication, affidavits, statutory declarations, certified copies and legal certifications." />
+        <title>Notary Public & Commissioner of Oaths Ontario | Affidavits & Certified Copies</title>
+        <meta name="description" content="Need documents notarized or sworn? Notary public and commissioner of oaths in Ontario — affidavits, certified copies, declarations and travel consent letters." />
       </Helmet>
       <HeroPublicNotary />
 
